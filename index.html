@@ -368,10 +368,8 @@
         async function generateItinerary() {
             if (!currentUserId) {
                 // Register first
-                const resp = await fetch(`${API_URL}/api/v1/user/register`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: `email=traveler${Date.now()}@tunisia.com&username=user${Date.now()}&full_name=Traveler&password=eco123`
+                const resp = await fetch(`${API_URL}/api/v1/user/register?email=traveler${Date.now()}@tunisia.com&username=user${Date.now()}&full_name=Traveler&password=eco123`, {
+                    method: 'POST'
                 });
                 const user = await resp.json();
                 currentUserId = user.id;
@@ -382,11 +380,9 @@
             
             try {
                 const response = await fetch(
-                    `${API_URL}/api/v1/itinerary/generate`,
+                    `${API_URL}/api/v1/itinerary/generate?user_id=${currentUserId}&destination_id=${currentCity}&duration_days=${duration}&carbon_optimized=true`,
                     {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                        body: `user_id=${currentUserId}&destination_id=${currentCity}&duration_days=${duration}&carbon_optimized=true`
+                        method: 'POST'
                     }
                 );
                 const data = await response.json();
