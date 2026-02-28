@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenPath - Sustainable Travel Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.98) 100%);
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-size: 3em;
+            font-weight: 800;
+        }
+        
+        header > p {
+            color: #667eea;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+        
+        .status {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .status-item {
+            padding: 12px 18px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f8f5ff 100%);
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #667eea;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+        }
+        
+        .status-item.success {
+            background: linear-gradient(135deg, #f0fdf4 0%, #f5fff9 100%);
+            border-left-color: #10b981;
+            color: #10b981;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(102, 126, 234, 0.2);
+        }
+        
+        .card h2 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+        
+        .card h3 {
+            color: #667eea;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            font-weight: 700;
+        }
+        
+        .card p {
+            color: #495057;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        input, select, button {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: #f8f5ff;
+        }
+        
+        input[type="checkbox"], input[type="range"] {
+            width: auto;
+            margin: 8px 8px 8px 0;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .result {
+            background: linear-gradient(135deg, #f8f5ff 0%, #f0fdf4 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 5px solid #667eea;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            display: none;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+        }
+        
+        .result.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result pre {
+            overflow-x: auto;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            color: #333;
+            border: 1px solid #e0e7ff;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .metric {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin: 6px 6px 6px 0;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .feature-item {
+            padding: 18px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f8f5ff 100%);
+            border-left: 4px solid #667eea;
+            border-radius: 10px;
+            font-weight: 500;
+            color: #495057;
+        }
+        
+        .feature-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .tab-btn {
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #667eea;
+        }
+        
+        .tab-btn:hover {
+            border-color: #667eea;
+            background: #f8f5ff;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        label {
+            display: block;
+            color: #667eea;
+            font-weight: 600;
+            margin-top: 12px;
+            margin-bottom: 8px;
+        }
+        
+        ul li {
+            margin: 8px 0;
+            color: #495057;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 GreenPath</h1>
+            <p>AI-driven sustainable travel platform</p>
+            <p style="color: #764ba2; font-size: 0.95em; margin-top: 8px;">Personalize travel while minimizing environmental impact</p>
+            <div class="status">
+                <div class="status-item success" id="api-status">
+                    🟢 API: Testing...
+                </div>
+                <div class="status-item">
+                    🤖 ML Models: Active
+                </div>
+                <div class="status-item">
+                    📊 Demo: Ready
+                </div>
+            </div>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('overview')">Overview</button>
+            <button class="tab-btn" onclick="switchTab('demo')">Live Demo</button>
+            <button class="tab-btn" onclick="switchTab('api')">API Tester</button>
+            <button class="tab-btn" onclick="switchTab('data')">Sample Data</button>
+        </div>
+        
+        <!-- OVERVIEW TAB -->
+        <div id="overview" class="tab-content active">
+            <div class="grid">
+                <div class="card">
+                    <h2>✈️ For Travelers</h2>
+                    <p>Get personalized itineraries that match your preferences while showing you the real carbon cost of your choices.</p>
+                    <ul style="margin-left: 20px; color: #6b7280;">
+                        <li>🎯 Personalized recommendations</li>
+                        <li>♻️ Carbon footprint tracking</li>
+                        <li>📍 Real-time crowd alerts</li>
+                        <li>🎧 AR guides for heritage sites</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h2>🏛️ For Destinations</h2>
+                    <p>Manage visitor flow intelligently to reduce overcrowding and emissions while enhancing visitor experience.</p>
+                    <ul style="margin-left: 20px; color: #6b7280;">
+                        <li>📊 Real-time visitor heatmaps</li>
+                        <li>🔮 7-30 day forecasts</li>
+                        <li>⏰ Timed ticket suggestions</li>
+                        <li>📈 Analytics dashboard</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h2>🤖 Powered by AI</h2>
+                    <p>Machine learning models personalize experiences while optimizing for sustainability.</p>
+                    <div class="metric">Personalization Model</div>
+                    <div class="metric">Carbon Optimizer</div>
+                    <div class="metric">Visitor Forecaster</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- LIVE DEMO TAB -->
+        <div id="demo" class="tab-content">
+            <div class="grid">
+                <div class="card">
+                    <h2>1️⃣ Create Account</h2>
+                    <input type="email" id="email" placeholder="Email address" value="traveler@example.com">
+                    <input type="text" id="username" placeholder="Username" value="traveler1">
+                    <input type="text" id="fullname" placeholder="Full name" value="Alex Traveler">
+                    <button onclick="registerUser()">Register</button>
+                    <div id="register-result" class="result"></div>
+                </div>
+                
+                <div class="card">
+                    <h2>2️⃣ Set Preferences</h2>
+                    <label>Select interests:</label>
+                    <div style="margin: 10px 0;">
+                        <label><input type="checkbox" value="nature" onchange="toggleInterest(this)"> Nature</label>
+                        <label><input type="checkbox" value="history" onchange="toggleInterest(this)" checked> History</label>
+                        <label><input type="checkbox" value="culture" onchange="toggleInterest(this)" checked> Culture</label>
+                        <label><input type="checkbox" value="food" onchange="toggleInterest(this)"> Food</label>
+                    </div>
+                    <label>Sustainability Priority:</label>
+                    <input type="range" id="sustainability" min="1" max="10" value="7" style="cursor: pointer;">
+                    <span id="sust-value">7/10</span>
+                    <button onclick="onboardUser()">Save Preferences</button>
+                    <div id="onboard-result" class="result"></div>
+                </div>
+                
+                <div class="card">
+                    <h2>3️⃣ Generate Itinerary</h2>
+                    <label>Select Destination:</label>
+                    <select id="destination">
+                        <option value="1">Tunis, Tunisia</option>
+                        <option value="2">Sousse, Tunisia</option>
+                        <option value="3" selected>Djerba, Tunisia</option>
+                    </select>
+                    <label>Duration (days):</label>
+                    <input type="number" id="duration" value="3" min="1" max="30">
+                    <button onclick="generateItinerary()">Generate Itinerary ✨</button>
+                    <div id="itinerary-result" class="result"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- API TESTER TAB -->
+        <div id="api" class="tab-content">
+            <div class="card">
+                <h2>🔧 API Endpoints - Tunisian Cities</h2>
+                <select id=\"endpoint\">
+                    <option value=\"health\">GET /health</option>
+                    <option value=\"destination\">GET /api/v1/destination/1 (Tunis)</option>
+                    <option value=\"heatmap\">GET /api/v1/destination/1/heatmap (Tunis Heat)</option>
+                    <option value=\"forecast\">GET /api/v1/destination/1/forecast (Tunis Forecast)</option>
+                    <option value=\"pois\">GET /api/v1/destination/poi/list/1 (Tunis POIs)</option>
+                </select>
+                <button onclick="testAPI()">Test Endpoint</button>
+                <div id="api-result" class="result"></div>
+            </div>
+        </div>
+        
+        <!-- DATA TAB -->
+        <div id="data" class="tab-content">
+            <div class="card">
+                <h2>🤖 AI & Machine Learning Models</h2>
+                
+                <h3>Models Implemented:</h3>
+                <div class="features">
+                    <div class="feature-item">
+                        <strong>🧠 Personalization Engine</strong><br>
+                        Scikit-learn Random Forest<br>
+                        Learns from user preferences & feedback<br>
+                        Predicts itinerary satisfaction
+                    </div>
+                    <div class="feature-item">
+                        <strong>♻️ Carbon Optimizer</strong><br>
+                        Transport mode analysis<br>
+                        Carbon reduction suggestions<br>
+                        Alternative route discovery
+                    </div>
+                    <div class="feature-item">
+                        <strong>🔮 Visitor Forecaster</strong><br>
+                        Exponential smoothing<br>
+                        7-30 day predictions<br>
+                        Crowding level estimation
+                    </div>
+                    <div class="feature-item">
+                        <strong>📊 Data Pipeline</strong><br>
+                        Feature extraction & engineering<br>
+                        User behavior analysis<br>
+                        Performance metrics (MAE, RMSE)
+                    </div>
+                </div>
+                
+                <h3>Model Architecture:</h3>
+                <div class="features">
+                    <div class="feature-item">
+                        <strong>Input Features</strong><br>
+                        👤 User interests & pace<br>
+                        💚 Sustainability priority<br>
+                        💰 Budget constraints<br>
+                        📍 Location data
+                    </div>
+                    <div class="feature-item">
+                        <strong>Processing</strong><br>
+                        🔄 Feature normalization<br>
+                        🎯 Random Forest ensemble<br>
+                        📈 Trend analysis<br>
+                        🔍 Pattern recognition
+                    </div>
+                    <div class="feature-item">
+                        <strong>Output</strong><br>
+                        📋 Personalized itineraries<br>
+                        ♻️ Carbon scores<br>
+                        🌱 Sustainability ratings<br>
+                        ⏰ Timing suggestions
+                    </div>
+                </div>
+
+                <h3>📊 Tunisian Destinations & Challenges:</h3>
+                <div class="features">
+                    <div class="feature-item">
+                        <strong>🇹🇳 Tunis</strong><br>
+                        🏛️ UNESCO Medina<br>
+                        👥 35,000 daily capacity<br>
+                        ⚠️ High summer heat (35-40°C)<br>
+                        ⚠️ Dust storms in spring<br>
+                        ⚠️ Limited medina accessibility<br>
+                        ⚠️ Water scarcity
+                    </div>
+                    <div class="feature-item">
+                        <strong>🏖️ Sousse</strong><br>
+                        🏛️ UNESCO Medina + Roman Ruins<br>
+                        👥 30,000 daily capacity<br>
+                        ⚠️ Beach crowding (summer)<br>
+                        ⚠️ Extreme heat waves<br>
+                        ⚠️ Freshwater limitations<br>
+                        ⚠️ Sea erosion risk
+                    </div>
+                    <div class="feature-item">
+                        <strong>🏝️ Djerba</strong><br>
+                        🏛️ El Ghriba Synagogue<br>
+                        👥 25,000 daily capacity<br>
+                        ⚠️ Extreme heat (40°C+)<br>
+                        ⚠️ Island infrastructure limits<br>
+                        ⚠️ Saltwater intrusion<br>
+                        ⚠️ Wind erosion
+                    </div>
+                </div>
+                
+                <h3>🌍 Environmental Concerns:</h3>
+                <div class="features">
+                    <div class="feature-item">
+                        <strong>Climate Issues</strong><br>
+                        🌡️ Rising temperatures<br>
+                        💨 Desertification risk<br>
+                        💧 Water table depletion<br>
+                        🏜️ Drought frequency
+                    </div>
+                    <div class="feature-item">
+                        <strong>Infrastructure Challenges</strong><br>
+                        🚗 Limited public transport<br>
+                        🔌 Energy demand peaks<br>
+                        💧 Water distribution issues<br>
+                        🏗️ Limited accessibility
+                    </div>
+                    <div class="feature-item">
+                        <strong>Tourism Impact</strong><br>
+                        👥 Seasonal crowding<br>
+                        🚗 Transport emissions<br>
+                        💰 Economic volatility<br>
+                        🌱 Cultural preservation needs
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUserId = null;
+        let selectedInterests = ['history', 'culture'];
+        const API_URL = 'http://localhost:8001';
+        
+        // Update sustainability display
+        document.getElementById('sustainability').addEventListener('input', function() {
+            document.getElementById('sust-value').textContent = this.value + '/10';
+        });
+        
+        function toggleInterest(checkbox) {
+            if (!checkbox || !checkbox.value) return;
+            
+            if (checkbox.checked) {
+                if (!selectedInterests.includes(checkbox.value)) {
+                    selectedInterests.push(checkbox.value);
+                }
+            } else {
+                selectedInterests = selectedInterests.filter(i => i !== checkbox.value);
+            }
+            console.log('Selected interests:', selectedInterests);
+        }
+        
+        function switchTab(tabName) {
+            if (!tabName) return;
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            const tabElement = document.getElementById(tabName);
+            if (tabElement) tabElement.classList.add('active');
+            
+            event.target.classList.add('active');
+        }
+        
+        async function registerUser() {
+            const email = document.getElementById('email')?.value || '';
+            const username = document.getElementById('username')?.value || '';
+            const fullname = document.getElementById('fullname')?.value || '';
+            
+            if (!email || !username) {
+                showResult('register-result', '❌ Error: Email and username required');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/api/v1/user/register?email=${encodeURIComponent(email)}&username=${encodeURIComponent(username)}&full_name=${encodeURIComponent(fullname)}&password=password123`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                
+                if (response.ok && data.id) {
+                    currentUserId = data.id;
+                    showResult('register-result', `✅ User created!\n\nID: ${data.id}\nEmail: ${data.email}\nUsername: ${data.username}`);
+                } else {
+                    showResult('register-result', `❌ Error: ${data.detail || 'Registration failed'}`);
+                }
+            } catch (e) {
+                showResult('register-result', `❌ Error: ${e.message}`);
+            }
+        }
+        
+        async function onboardUser() {
+            if (!currentUserId) {
+                showResult('onboard-result', '❌ Please register first!');
+                return;
+            }
+            
+            const sust = document.getElementById('sustainability')?.value || '5';
+            
+            // Make sure we have interests to send
+            const interestsToSend = selectedInterests && selectedInterests.length > 0 ? selectedInterests : ['history'];
+            
+            try {
+                const interestsParam = interestsToSend.join(',');
+                const url = `${API_URL}/api/v1/user/onboard/${currentUserId}?interests=${encodeURIComponent(interestsParam)}&pace=moderate&sustainability_priority=${sust}`;
+                
+                const response = await fetch(url, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                
+                if (response.ok && data.id) {
+                    showResult('onboard-result', `✅ Preferences Saved!\n\nInterests: ${data.interests?.join(', ') || 'None'}\nSustainability: ${data.sustainability_priority}/10\nPace: ${data.pace || 'moderate'}`);
+                } else {
+                    showResult('onboard-result', `❌ Error: ${data.detail || 'Failed to save preferences'}`);
+                }
+            } catch (e) {
+                showResult('onboard-result', `❌ Error: ${e.message || e.toString()}`);
+            }
+        }
+        
+        async function generateItinerary() {
+            if (!currentUserId) {
+                showResult('itinerary-result', '❌ Please register and set preferences first!');
+                return;
+            }
+            
+            const destId = document.getElementById('destination')?.value || '3';
+            const duration = document.getElementById('duration')?.value || '3';
+            
+            try {
+                const response = await fetch(`${API_URL}/api/v1/itinerary/generate?user_id=${currentUserId}&destination_id=${destId}&duration_days=${duration}&avoid_crowds=true&carbon_optimized=true`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                
+                if (response.ok && data.id) {
+                    let text = `✅ Itinerary Generated!\n\n`;
+                    text += `📋 ${data.title}\n`;
+                    text += `⏱️ ${(data.activities && data.activities.length) || 0} activities\n`;
+                    text += `♻️ Carbon: ${data.total_carbon_estimate || 0} kg CO₂\n`;
+                    text += `🌱 Score: ${data.sustainability_score || 0}/100\n`;
+                    text += `💰 Budget: $${data.budget_estimate || 0}\n\n`;
+                    text += `📍 Activities:\n`;
+                    
+                    if (data.activities && data.activities.length > 0) {
+                        // Group activities by day
+                        const actByDay = {};
+                        data.activities.forEach(a => {
+                            const day = a.day_number || 1;
+                            if (!actByDay[day]) actByDay[day] = [];
+                            actByDay[day].push(a);
+                        });
+                        
+                        let actNum = 1;
+                        for (let day = 1; day <= parseInt(duration); day++) {
+                            if (actByDay[day]) {
+                                actByDay[day].forEach(a => {
+                                    text += `${actNum}. Day ${a.day_number} - ${a.poi_name || 'Activity'} (${a.scheduled_time || ''})\n`;
+                                    actNum++;
+                                });
+                            }
+                        }
+                    } else {
+                        text += "No activities generated (insufficient data)\n";
+                    }
+                    
+                    showResult('itinerary-result', text);
+                } else {
+                    const errorMsg = data.detail || data.error || JSON.stringify(data) || 'Failed to generate itinerary';
+                    showResult('itinerary-result', `❌ Error: ${errorMsg}`);
+                }
+            } catch (e) {
+                showResult('itinerary-result', `❌ Error: ${e.message || e.toString()}`);
+            }
+        }
+        
+        async function testAPI() {
+            const endpoint = document.getElementById('endpoint')?.value || 'health';
+            let path = API_URL + '/health';
+            
+            if (endpoint === 'destination') path = API_URL + '/api/v1/destination/3';
+            else if (endpoint === 'heatmap') path = API_URL + '/api/v1/destination/3/heatmap';
+            else if (endpoint === 'forecast') path = API_URL + '/api/v1/destination/3/forecast';
+            else if (endpoint === 'pois') path = API_URL + '/api/v1/destination/poi/list/3';
+            
+            try {
+                const response = await fetch(path);
+                const data = await response.json();
+                showResult('api-result', JSON.stringify(data, null, 2));
+            } catch (e) {
+                showResult('api-result', `❌ Cannot reach API\n${e.message}\n\nMake sure backend is running on port 8001`);
+            }
+        }
+        
+        function showResult(elementId, text) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+            
+            element.classList.add('show');
+            element.innerHTML = `<pre>${text}</pre>`;
+        }
+        
+        // Check API status on load
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                fetch(API_URL + '/health')
+                    .then(r => r.json())
+                    .then(d => {
+                        document.getElementById('api-status').innerHTML = '🟢 API: Connected ✓';
+                        document.getElementById('api-status').style.background = 'linear-gradient(135deg, #f0fdf4 0%, #f5fff9 100%)';
+                        document.getElementById('api-status').style.borderLeftColor = '#10b981';
+                        document.getElementById('api-status').style.color = '#10b981';
+                    })
+                    .catch(() => {
+                        document.getElementById('api-status').innerHTML = '🔴 API: Disconnected';
+                        document.getElementById('api-status').style.background = 'linear-gradient(135deg, #fef2f2 0%, #fff5f5 100%)';
+                        document.getElementById('api-status').style.borderLeftColor = '#ef4444';
+                        document.getElementById('api-status').style.color = '#ef4444';
+                    });
+            }, 500);
+        });
+    </script>
+</body>
+</html>
