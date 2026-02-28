@@ -13,16 +13,28 @@
             width: 280px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 30px 20px;
+            padding: 20px;
             overflow-y: auto;
             position: fixed;
             height: 100vh;
             left: 0;
         }
         
+        .logo {
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
         .sidebar h2 { 
-            font-size: 24px; 
-            margin-bottom: 30px;
+            font-size: 18px; 
+            margin-bottom: 20px;
             text-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
         
@@ -38,6 +50,7 @@
             cursor: pointer;
             transition: all 0.3s;
             border-left: 3px solid transparent;
+            font-size: 0.95em;
         }
         
         .city-item:hover {
@@ -55,14 +68,16 @@
             margin-left: 280px;
             flex: 1;
             padding: 40px;
+            overflow-y: auto;
         }
         
         .header {
             background: white;
-            padding: 40px;
+            padding: 30px;
             border-radius: 12px;
             margin-bottom: 30px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
         }
         
         .header h1 {
@@ -84,30 +99,54 @@
             margin-bottom: 30px;
         }
         
-        .city-details h2 {
+        .city-header {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+        
+        .city-image {
+            width: 300px;
+            height: 250px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .city-info h2 {
             color: #764ba2;
-            margin-bottom: 20px;
-            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-size: 2em;
         }
         
-        .info-grid {
+        .city-meta {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
         }
         
-        .info-box {
-            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
-            padding: 15px;
+        .meta-item {
+            background: #f0f4ff;
+            padding: 12px;
             border-radius: 8px;
             border-left: 4px solid #667eea;
         }
         
-        .info-box strong {
+        .meta-item strong {
             color: #667eea;
             display: block;
             margin-bottom: 5px;
+        }
+        
+        .city-description {
+            background: #fffbf0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ff9800;
+            line-height: 1.6;
+            color: #333;
         }
         
         .activities {
@@ -121,30 +160,66 @@
         .activities h3 {
             color: #764ba2;
             margin-bottom: 20px;
-            font-size: 1.4em;
+            font-size: 1.6em;
         }
         
-        .activity-list {
-            list-style: none;
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
         }
         
-        .activity-item {
-            padding: 12px 15px;
+        .activity-card {
+            background: #f9f9f9;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+        
+        .activity-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .activity-content {
+            padding: 15px;
+        }
+        
+        .activity-name {
+            font-weight: 600;
+            color: #333;
             margin-bottom: 8px;
-            background: #f8f9fa;
-            border-radius: 8px;
-            border-left: 3px solid #667eea;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
         }
         
         .activity-category {
             background: #667eea;
             color: white;
-            padding: 3px 8px;
+            padding: 4px 10px;
             border-radius: 4px;
-            font-size: 0.85em;
+            font-size: 0.8em;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .activity-description {
+            font-size: 0.9em;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        
+        .activity-fee {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 0.95em;
         }
         
         .demo-section {
@@ -218,7 +293,9 @@
         @media (max-width: 768px) {
             .sidebar { width: 100%; height: auto; position: relative; }
             .content { margin-left: 0; padding: 20px; }
-            .info-grid { grid-template-columns: 1fr; }
+            .city-header { flex-direction: column; }
+            .city-image { width: 100%; }
+            .activity-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -226,6 +303,7 @@
     <div class="wrapper">
         <!-- SIDEBAR -->
         <div class="sidebar">
+            <div class="logo">🌍 GreenPath</div>
             <h2>🇹🇳 Tunisia</h2>
             <ul class="city-list" id="cityList">
                 <li class="city-item active" data-id="1">1. Tunis</li>
@@ -245,10 +323,10 @@
         <div class="content">
             <div class="header">
                 <h1>🌍 GreenPath - Sustainable Tourism</h1>
-                <p>Select a Tunisian city and explore eco-friendly travel options</p>
+                <p>Explore Tunisia with eco-friendly travel guides and AI recommendations</p>
             </div>
             
-            <!-- City Details -->
+            <!-- City Details with Image -->
             <div class="city-details" id="cityDetails"></div>
             
             <!-- Activities -->
@@ -260,16 +338,6 @@
                 <div class="form-group">
                     <label>Duration (days):</label>
                     <input type="number" id="duration" value="3" min="1" max="14">
-                </div>
-                <div class="form-group">
-                    <label>Interests:</label>
-                    <select id="interests" multiple>
-                        <option value="history" selected>History</option>
-                        <option value="nature" selected>Nature</option>
-                        <option value="culture">Culture</option>
-                        <option value="food">Food</option>
-                        <option value="adventure">Adventure</option>
-                    </select>
                 </div>
                 <div class="form-group">
                     <label>Sustainability Priority (1-10):</label>
@@ -286,30 +354,180 @@
         let currentCity = 1;
         let currentUserId = null;
         
-        const cities = {
-            1: { name: "Tunis", region: "Tunis", capacity: 35000, visitors: 5200, challenges: "Heat, dust, water scarcity"  },
-            2: { name: "Sousse", region: "Sousse", capacity: 30000, visitors: 12800, challenges: "Beach crowding, heat, erosion" },
-            3: { name: "Djerba", region: "Medenine", capacity: 25000, visitors: 8900, challenges: "Extreme heat, island isolation" },
-            4: { name: "Sfax", region: "Sfax", capacity: 28000, visitors: 4100, challenges: "Port pollution, heat stress" },
-            5: { name: "Bizerte", region: "Bizerte", capacity: 32000, visitors: 6500, challenges: "Harbor congestion, storms" },
-            6: { name: "Kairouan", region: "Kairouan", capacity: 20000, visitors: 3800, challenges: "Desert heat, water wells" },
-            7: { name: "Hammamet", region: "Nabeul", capacity: 40000, visitors: 18000, challenges: "Overcrowding, resource strain" },
-            8: { name: "Monastir", region: "Monastir", capacity: 28000, visitors: 7200, challenges: "Beach erosion, seasonal peaks" },
-            9: { name: "Mahdia", region: "Mahdia", capacity: 22000, visitors: 4500, challenges: "Limited infrastructure" },
-            10: { name: "Tabarka", region: "Jendouba", capacity: 18000, visitors: 2900, challenges: "Mountain access, weather" }
+        const cityData = {
+            1: {
+                name: "Tunis",
+                region: "Tunis Governorate",
+                capacity: 35000,
+                visitors: 5200,
+                challenges: "Heat, dust, water scarcity",
+                description: "Tunis is the vibrant capital of Tunisia, known for its UNESCO-listed Old Medina with winding streets, traditional bazaars, and historic architecture. Home to the famous Bardo Museum housing ancient mosaics, and close to the ancient ruins of Carthage.",
+                image: "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=400&h=300&fit=crop"
+            },
+            2: {
+                name: "Sousse",
+                region: "Sousse Governorate",
+                capacity: 30000,
+                visitors: 12800,
+                challenges: "Beach crowding, heat, erosion",
+                description: "Sousse is a stunning Mediterranean coastal city featuring the historic Ribat fortress and UNESCO Medina. Perfect blend of ancient history and modern beach resorts, with vibrant markets and delicious seafood.",
+                image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop"
+            },
+            3: {
+                name: "Djerba",
+                region: "Medenine",
+                capacity: 25000,
+                visitors: 8900,
+                challenges: "Extreme heat, island isolation",
+                description: "Djerba is a magical island destination famous for its beautiful beaches, the ancient El Ghriba Synagogue, and charming pottery villages. A hidden gem offering traditional Tunisian culture and pristine Mediterranean waters.",
+                image: "https://images.unsplash.com/photo-1470114716159-e389f8712fda?w=400&h=300&fit=crop"
+            },
+            4: {
+                name: "Sfax",
+                region: "Sfax",
+                capacity: 28000,
+                visitors: 4100,
+                challenges: "Port pollution, heat stress",
+                description: "Sfax is Tunisia's second-largest city and a major commercial hub. Features an authentic medina with traditional markets, historic architecture, and authentic local culture away from tourist crowds.",
+                image: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400&h=300&fit=crop"
+            },
+            5: {
+                name: "Bizerte",
+                region: "Bizerte",
+                capacity: 32000,
+                visitors: 6500,
+                challenges: "Harbor congestion, storms",
+                description: "Bizerte is a charming coastal city with a picturesque harbor, historic Spanish fortress, and naval heritage. Beautiful beaches and authentic Mediterranean atmosphere make it a perfect escape.",
+                image: "https://images.unsplash.com/photo-1504681869696-d977e3b11900?w=400&h=300&fit=crop"
+            },
+            6: {
+                name: "Kairouan",
+                region: "Kairouan",
+                capacity: 20000,
+                visitors: 3800,
+                challenges: "Desert heat, water wells",
+                description: "Kairouan is one of Islam's holiest cities, known as the 'City of Carpets'. Home to the Great Mosque, stunning medina with vibrant carpets and textiles, and deep spiritual significance.",
+                image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=300&fit=crop"
+            },
+            7: {
+                name: "Hammamet",
+                region: "Nabeul",
+                capacity: 40000,
+                visitors: 18000,
+                challenges: "Overcrowding, resource strain",
+                description: "Hammamet is Tunisia's premier beach resort destination. Offers luxury resorts, beautiful sandy beaches, water sports, golf courses, and a charming old medina with vibrant nightlife.",
+                image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop"
+            },
+            8: {
+                name: "Monastir",
+                region: "Monastir",
+                capacity: 28000,
+                visitors: 7200,
+                challenges: "Beach erosion, seasonal peaks",
+                description: "Monastir combines history with modern tourism. Features the stunning Ribat fortress, presidential mausoleum, sandy beaches, and serves as a gateway to vibrant Mediterranean culture.",
+                image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=400&h=300&fit=crop"
+            },
+            9: {
+                name: "Mahdia",
+                region: "Mahdia",
+                capacity: 22000,
+                visitors: 4500,
+                challenges: "Limited infrastructure",
+                description: "Mahdia is an authentic fishing village off the beaten path. Known for deep-sea diving, beautiful beaches, historic medina, and genuine Tunisian hospitality away from mass tourism.",
+                image: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=400&h=300&fit=crop"
+            },
+            10: {
+                name: "Tabarka",
+                region: "Jendouba",
+                capacity: 18000,
+                visitors: 2900,
+                challenges: "Mountain access, weather",
+                description: "Tabarka is a hidden gem featuring cork forests, mountain hiking trails, pristine beaches, and excellent scuba diving. Perfect for nature lovers seeking authentic adventure and natural beauty.",
+                image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop"
+            }
         };
         
-        const activitiesByCity = {
-            1: ["Bardo Museum", "Medina of Tunis", "Ez-Zitouna Mosque", "Carthage Ruins", "Sidi Bou Said Beach", "La Marsa Palace"],
-            2: ["Ribat of Sousse", "Sousse Medina", "Archaeological Museum", "Sousse Beach", "Port Marina", "Kasbah Skhira"],
-            3: ["El Ghriba Synagogue", "Djerba Beach", "Pottery Village", "Lagoon Wadis", "Ras Rmel Lighthouse", "Date Palm Oasis"],
-            4: ["Sfax Medina", "Fish Market Tour", "Oil Mill Visit", "Coastal Beach Walk", "Archaeological Museum", "Traditional Dye Workshop"],
-            5: ["Bizerte Medina", "Spanish Fort", "Harbor Promenade", "Naval Museum", "Beach Resort", "Kasbah View Point"],
-            6: ["Great Mosque", "Carpet Bazaar", "Holy City Tour", "Weaving Workshop", "Desert Museum", "Water Well Site"],
-            7: ["Hammamet Beach", "Medina Souk", "Golf Course", "Water Sports Center", "Resort Spa", "Marina Dining"],
-            8: ["Monastir Ribat", "Presidential Mausoleum", "Beach Lounging", "Local Market", "Ceramic Workshop", "Coastal Museum"],
-            9: ["Mahdia Medina", "Fortress Walk", "Dive Center", "Fishing Harbor", "Beach Resort", "Local Crafts"],
-            10: ["Cork Forest Hike", "Beach Dive Site", "Mountain Trail", "Scenic Viewpoint", "Local Beach Bar", "Forest Camping"]
+        const activities = {
+            1: [
+                { name: "Bardo Museum", category: "Museum", desc: "Ancient Roman mosaics and artifacts", image: "https://images.unsplash.com/photo-1564399579883-451a5d44016e?w=300&h=200&fit=crop", fee: "$15" },
+                { name: "Medina of Tunis", category: "History", desc: "UNESCO World Heritage medina with traditional bazaars", image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Ez-Zitouna Mosque", category: "Temple", desc: "Historic mosque dating back 1000+ years", image: "https://images.unsplash.com/photo-1564399579883-451a5d44016e?w=300&h=200&fit=crop", fee: "$5" },
+                { name: "Carthage Ruins", category: "History", desc: "Ancient Roman city ruins with panoramic views", image: "https://images.unsplash.com/photo-1470114716159-e389f8712fda?w=300&h=200&fit=crop", fee: "$12" },
+                { name: "Sidi Bou Said Beach", category: "Nature", desc: "Blue and white village overlooking Mediterranean", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "La Marsa Palace", category: "Architecture", desc: "Historic royal residence with scenic gardens", image: "https://images.unsplash.com/photo-1564399579883-451a5d44016e?w=300&h=200&fit=crop", fee: "$8" }
+            ],
+            2: [
+                { name: "Ribat of Sousse", category: "Temple", desc: "Ancient fortified monastery with sea views", image: "https://images.unsplash.com/photo-1564399579883-451a5d44016e?w=300&h=200&fit=crop", fee: "$10" },
+                { name: "Sousse Medina", category: "History", desc: "Well-preserved UNESCO medina with bustling souks", image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Archaeological Museum", category: "Museum", desc: "Collection of ancient Tunisian artifacts", image: "https://images.unsplash.com/photo-1564399579883-451a5d44016e?w=300&h=200&fit=crop", fee: "$8" },
+                { name: "Sousse Beach", category: "Nature", desc: "Sandy Mediterranean beaches perfect for swimming", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Port Marina", category: "Culture", desc: "Modern marina with restaurants and shopping", image: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Kasbah Skhira", category: "History", desc: "Medieval fortress with historic significance", image: "https://images.unsplash.com/photo-1484503026588-d60ef8a85495?w=300&h=200&fit=crop", fee: "$6" }
+            ],
+            3: [
+                { name: "El Ghriba Synagogue", category: "Temple", desc: "Ancient Jewish synagogue with spiritual significance", image: "https://images.unsplash.com/photo-1564399579883-451a5d44016e?w=300&h=200&fit=crop", fee: "$8" },
+                { name: "Djerba Beach", category: "Nature", desc: "Pristine sandy beaches with crystal clear waters", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Pottery Village", category: "Culture", desc: "Traditional pottery workshops and artisan markets", image: "https://images.unsplash.com/photo-1578500494198-246f612d03b3?w=300&h=200&fit=crop", fee: "$3" },
+                { name: "Lagoon Wadis", category: "Nature", desc: "Nature reserve with unique desert ecosystem", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Ras Rmel Lighthouse", category: "History", desc: "Historic lighthouse with panoramic island views", image: "https://images.unsplash.com/photo-1484503026588-d60ef8a85495?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Date Palm Oasis", category: "Nature", desc: "Traditional date palm groves and desert oasis", image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=300&h=200&fit=crop", fee: "Free" }
+            ],
+            4: [
+                { name: "Sfax Medina", category: "History", desc: "Authentic medina with traditional architecture", image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Fish Market Tour", category: "Culture", desc: "Experience local fishing culture and fresh seafood", image: "https://images.unsplash.com/photo-1561758033-d89a0ad1d128?w=300&h=200&fit=crop", fee: "$5" },
+                { name: "Oil Mill Visit", category: "Culture", desc: "Traditional olive oil production methods", image: "https://images.unsplash.com/photo-1511537190424-f06e3ca01e32?w=300&h=200&fit=crop", fee: "$8" },
+                { name: "Coastal Beach Walk", category: "Nature", desc: "Scenic walks along pristine Mediterranean coast", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Archaeological Museum", category: "Museum", desc: "Ancient artifacts and historical collections", image: "https://images.unsplash.com/photo-1564399579883-451a5d44016e?w=300&h=200&fit=crop", fee: "$7" },
+                { name: "Traditional Dye Workshop", category: "Culture", desc: "Learn traditional textile dyeing techniques", image: "https://images.unsplash.com/photo-1578500494198-246f612d03b3?w=300&h=200&fit=crop", fee: "$4" }
+            ],
+            5: [
+                { name: "Bizerte Medina", category: "History", desc: "Charming old medina with historic appeal", image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Spanish Fort", category: "History", desc: "Colonial-era fortress with strategic views", image: "https://images.unsplash.com/photo-1484503026588-d60ef8a85495?w=300&h=200&fit=crop", fee: "$6" },
+                { name: "Harbor Promenade", category: "Nature", desc: "Scenic waterfront walk with local restaurants", image: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Naval Museum", category: "Museum", desc: "Maritime history and naval heritage exhibitions", image: "https://images.unsplash.com/photo-1564399579883-451a5d44016e?w=300&h=200&fit=crop", fee: "$8" },
+                { name: "Beach Resort", category: "Nature", desc: "Beautiful sandy beaches for relaxation", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Kasbah View Point", category: "Architecture", desc: "Historic fortification with panoramic views", image: "https://images.unsplash.com/photo-1484503026588-d60ef8a85495?w=300&h=200&fit=crop", fee: "Free" }
+            ],
+            6: [
+                { name: "Great Mosque", category: "Temple", desc: "One of Islam's holiest and most significant sites", image: "https://images.unsplash.com/photo-1564399579883-451a5d44016e?w=300&h=200&fit=crop", fee: "$10" },
+                { name: "Carpet Bazaar", category: "Culture", desc: "Vibrant markets with traditional Tunisian carpets", image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Holy City Tour", category: "History", desc: "Guided tour of sacred Islamic historical sites", image: "https://images.unsplash.com/photo-1470114716159-e389f8712fda?w=300&h=200&fit=crop", fee: "$5" },
+                { name: "Weaving Workshop", category: "Culture", desc: "Traditional textile weaving demonstrations", image: "https://images.unsplash.com/photo-1578500494198-246f612d03b3?w=300&h=200&fit=crop", fee: "$3" },
+                { name: "Desert Museum", category: "Museum", desc: "Collections showcasing desert culture", image: "https://images.unsplash.com/photo-1564399579883-451a5d44016e?w=300&h=200&fit=crop", fee: "$6" },
+                { name: "Water Well Site", category: "History", desc: "Ancient wells showing Saharan water management", image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=300&h=200&fit=crop", fee: "Free" }
+            ],
+            7: [
+                { name: "Hammamet Beach", category: "Nature", desc: "Pristine sandy beaches with resort facilities", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Medina Souk", category: "Culture", desc: "Traditional markets with local crafts and goods", image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Golf Course", category: "Culture", desc: "Championship golf courses with Mediterranean views", image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=300&h=200&fit=crop", fee: "$45" },
+                { name: "Water Sports Center", category: "Culture", desc: "Jet skiing, parasailing, and beach activities", image: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=300&h=200&fit=crop", fee: "$30" },
+                { name: "Resort Spa", category: "Culture", desc: "Luxury spa treatments and wellness facilities", image: "https://images.unsplash.com/photo-1544467835-00a7907e9de1?w=300&h=200&fit=crop", fee: "$25" },
+                { name: "Marina Dining", category: "Culture", desc: "Waterfront restaurants with fresh seafood", image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=300&h=200&fit=crop", fee: "$20" }
+            ],
+            8: [
+                { name: "Monastir Ribat", category: "Temple", desc: "Historic fortified monastery with sea views", image: "https://images.unsplash.com/photo-1564399579883-451a5d44016e?w=300&h=200&fit=crop", fee: "$8" },
+                { name: "Presidential Mausoleum", category: "Architecture", desc: "Impressive presidential tomb and monument", image: "https://images.unsplash.com/photo-1484503026588-d60ef8a85495?w=300&h=200&fit=crop", fee: "$6" },
+                { name: "Beach Lounging", category: "Nature", desc: "Relaxing sandy beaches and water activities", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Local Market", category: "Culture", desc: "Authentic atmospheric market experience", image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Ceramic Workshop", category: "Culture", desc: "Hands-on pottery making with local artisans", image: "https://images.unsplash.com/photo-1578500494198-246f612d03b3?w=300&h=200&fit=crop", fee: "$3" },
+                { name: "Coastal Museum", category: "Museum", desc: "Local maritime and coastal history exhibits", image: "https://images.unsplash.com/photo-1564399579883-451a5d44016e?w=300&h=200&fit=crop", fee: "$5" }
+            ],
+            9: [
+                { name: "Mahdia Medina", category: "History", desc: "Authentic fishing village medina", image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Fortress Walk", category: "History", desc: "Historic fortress with panoramic seaside views", image: "https://images.unsplash.com/photo-1484503026588-d60ef8a85495?w=300&h=200&fit=crop", fee: "$4" },
+                { name: "Dive Center", category: "Culture", desc: "World-class scuba diving in crystal waters", image: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=300&h=200&fit=crop", fee: "$50" },
+                { name: "Fishing Harbor", category: "Nature", desc: "Working fishing boats and seafood markets", image: "https://images.unsplash.com/photo-1561758033-d89a0ad1d128?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Beach Resort", category: "Nature", desc: "Clean unspoiled beaches and swimming", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Local Crafts", category: "Culture", desc: "Traditional handmade crafts and souvenirs", image: "https://images.unsplash.com/photo-1578500494198-246f612d03b3?w=300&h=200&fit=crop", fee: "$5" }
+            ],
+            10: [
+                { name: "Cork Forest Hike", category: "Nature", desc: "Nature trails through ancient cork forests", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Beach Dive Site", category: "Culture", desc: "Pristine underwater ecosystem exploration", image: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=300&h=200&fit=crop", fee: "$60" },
+                { name: "Mountain Trail", category: "Nature", desc: "Scenic mountain hiking with forest views", image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Scenic Viewpoint", category: "Nature", desc: "Panoramic mountain and coastal vistas", image: "https://images.unsplash.com/photo-1470114716159-e389f8712fda?w=300&h=200&fit=crop", fee: "Free" },
+                { name: "Local Beach Bar", category: "Culture", desc: "Relaxed beach bars with Mediterranean vibes", image: "https://images.unsplash.com/photo-1504681869696-d977e3b11900?w=300&h=200&fit=crop", fee: "$10" },
+                { name: "Forest Camping", category: "Culture", desc: "Nature immersion with camping experiences", image: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=300&h=200&fit=crop", fee: "$15" }
+            ]
         };
         
         // City selector
@@ -323,44 +541,54 @@
         });
         
         function loadCityDetails() {
-            const city = cities[currentCity];
-            const activities = activitiesByCity[currentCity];
+            const city = cityData[currentCity];
             
-            // City details
+            // City details with image
             const detailsHTML = `
-                <h2>📍 ${city.name}</h2>
-                <div class="info-grid">
-                    <div class="info-box">
-                        <strong>Region:</strong>
-                        ${city.region}
-                    </div>
-                    <div class="info-box">
-                        <strong>Daily Capacity:</strong>
-                        ${city.capacity.toLocaleString()} visitors
-                    </div>
-                    <div class="info-box">
-                        <strong>Current Visitors:</strong>
-                        ${city.visitors.toLocaleString()}
-                    </div>
-                    <div class="info-box">
-                        <strong>⚠️ Challenges:</strong>
-                        ${city.challenges}
+                <div class="city-header">
+                    <img src="${city.image}" alt="${city.name}" class="city-image" onerror="this.src='https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=300&fit=crop'">
+                    <div class="city-info">
+                        <h2>${city.name}</h2>
+                        <div class="city-description">${city.description}</div>
+                        <div class="city-meta">
+                            <div class="meta-item">
+                                <strong>Region:</strong>
+                                ${city.region}
+                            </div>
+                            <div class="meta-item">
+                                <strong>Daily Capacity:</strong>
+                                ${city.capacity.toLocaleString()} visitors
+                            </div>
+                            <div class="meta-item">
+                                <strong>Current Visitors:</strong>
+                                ${city.visitors.toLocaleString()}
+                            </div>
+                            <div class="meta-item">
+                                <strong>Challenges:</strong>
+                                ${city.challenges}
+                            </div>
+                        </div>
                     </div>
                 </div>
             `;
             document.getElementById('cityDetails').innerHTML = detailsHTML;
             
-            // Activities
+            // Activities with images
             const activitiesHTML = `
                 <h3>🎯 Things to Do in ${city.name}</h3>
-                <ul class="activity-list">
-                    ${activities.map(act => `
-                        <li class="activity-item">
-                            <span>${act}</span>
-                            <span class="activity-category">Explore</span>
-                        </li>
+                <div class="activity-grid">
+                    ${activities[currentCity].map(act => `
+                        <div class="activity-card">
+                            <img src="${act.image}" alt="${act.name}" class="activity-image" onerror="this.src='https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=300&h=200&fit=crop'">
+                            <div class="activity-content">
+                                <div class="activity-name">${act.name}</div>
+                                <div class="activity-category">${act.category}</div>
+                                <div class="activity-description">${act.desc}</div>
+                                <div class="activity-fee">From ${act.fee}</div>
+                            </div>
+                        </div>
                     `).join('')}
-                </ul>
+                </div>
             `;
             document.getElementById('activitiesSection').innerHTML = activitiesHTML;
         }
@@ -395,7 +623,7 @@
                     let text = `✅ ${data.title}\n\n`;
                     text += `Duration: ${duration} days\n`;
                     text += `Activities: ${(data.activities || []).length}\n`;
-                    text += `Carbon: ${data.total_carbon_estimate} kg CO₂\n`;
+                    text += `Carbon: ${data.total_carbon_estimate} kg CO2\n`;
                     text += `Score: ${data.sustainability_score}/100\n`;
                     text += `Budget: $${data.budget_estimate}\n\n`;
                     text += `📋 Itinerary:\n`;
