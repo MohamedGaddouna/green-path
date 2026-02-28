@@ -1,4 +1,6 @@
-# GreenPath Project Documentation
+# GreenPath - Sustainable Tourism Platform for Tunisia
+
+## 📊 **[View Presentation](https://gamma.app/docs/GreenPath-2mfvelyhvpjic0x)**
 
 ## Overview
 GreenPath is an AI-driven platform that personalizes travel experiences while minimizing environmental and social impact.
